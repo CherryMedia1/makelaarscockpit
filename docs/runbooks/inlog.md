@@ -10,7 +10,7 @@ Inloggen kan op twee manieren: "Inloggen met Microsoft" of een inloglink per e-m
 
 ## Een gebruiker toevoegen of wijzigen
 
-Dev moet aan staan (`infra/scripts/dev-aan.sh`).
+Dev moet aan staan (`infra/scripts/dev-hervat.sh`).
 
 ```
 infra/scripts/gebruiker-toevoegen.sh <tenant> <e-mailadres> <medewerker|kantoorbeheerder> ["Naam"] [toegang-tot JJJJ-MM-DD] [microsoft-organisatie-id]

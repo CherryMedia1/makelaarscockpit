@@ -5,7 +5,9 @@
       "Bash(az * delete *)",
       "Bash(az * delete)",
       "Bash(*dev-aan.sh*)",
-      "Bash(*dev-uit.sh*)"
+      "Bash(*dev-uit.sh*)",
+      "Bash(*dev-pauze.sh*)",
+      "Bash(*dev-hervat.sh*)"
     ]
   }
 }

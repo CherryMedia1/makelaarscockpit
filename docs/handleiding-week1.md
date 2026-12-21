@@ -298,7 +298,7 @@ Het IP-adres dat de tweede opdracht teruggeeft, is het adres dat je in deel 4 bi
 
 Extra controle: portal → Key Vault → "Access control (IAM)": de managed identity heeft de rol Key Vault Secrets User.
 
-**Kosten besparen.** De NAT Gateway kost ongeveer € 28 per maand zolang hij bestaat. In `infra/bicep/dev.bicepparam` staat hij via `natGatewayEnabled` uit tot er iets in Azure draait dat Realworks aanroept; het publieke IP en dus het gewhiteliste adres blijven altijd bestaan. Werk je een tijd niet aan het project, draai dan `infra/scripts/dev-uit.sh` (Postgres stoppen, NAT Gateway weg). `infra/scripts/dev-aan.sh` zet alles weer aan en deployt de Bicep opnieuw. Azure start een gestopte Postgres na 7 dagen zelf weer op, en een gestopte server accepteert geen deploy: draai dev-aan.sh vóór je deployt.
+**Kosten besparen.** De NAT Gateway kost ongeveer € 28 per maand zolang hij bestaat. In `infra/bicep/dev.bicepparam` staat hij via `natGatewayEnabled` uit tot er iets in Azure draait dat Realworks aanroept; het publieke IP en dus het gewhiteliste adres blijven altijd bestaan. Werk je een tijd niet aan het project, draai dan `infra/scripts/dev-pauze.sh --nat-uit` (Postgres stoppen, schema van de sync-job uit, NAT Gateway weg). `infra/scripts/dev-hervat.sh` zet alles weer aan en deployt de Bicep opnieuw als de NAT Gateway ontbreekt. Azure start een gestopte Postgres na 7 dagen zelf weer op (`dev-pauze.sh --status` toont de datum), en een gestopte server accepteert geen deploy: draai dev-hervat.sh vóór je deployt.
 
 ### Stap 2.9 Commit
 

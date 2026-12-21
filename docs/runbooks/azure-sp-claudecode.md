@@ -17,18 +17,18 @@ Ook je eigen `az` in de Codespace draait als deze service principal, met alleen 
 ## Vangrail en grens
 
 - **De echte grens is RBAC.** De service principal heeft alleen de rol `cockpit-dev-operator`, alleen op `rg-cockpit-dev-neu`. Daarmee kan hij lezen, revisies van container apps (de)activeren en herstarten, en Postgres starten en stoppen. Hij kan niet schrijven of deployen, geen sleutels of secrets opvragen, niet `exec`'en in een container, geen jobs starten, geen logs lezen en niets buiten dev.
-- **De deny-regels in `.claude/settings.json` zijn een vangrail.** Ze matchen de tekst van het commando dat Claude schrijft: `az deployment …`, `az … delete …` en elke aanroep van `dev-aan.sh` of `dev-uit.sh` (ook via `bash`, `sh` of `./`). Een andere schrijfwijze, zoals `/usr/bin/az` of `sh -c '…'`, valt erbuiten. Ze voorkomen vergissingen, geen opzet.
-- Bijwerking: ook `cat` of `grep` op `dev-aan.sh` en `dev-uit.sh` via Bash wordt geweigerd. Lezen met de Read-tool werkt wel.
+- **De deny-regels in `.claude/settings.json` zijn een vangrail.** Ze matchen de tekst van het commando dat Claude schrijft: `az deployment …`, `az … delete …` en elke aanroep van `dev-hervat.sh` of `dev-pauze.sh` (ook via `bash`, `sh` of `./`). Een andere schrijfwijze, zoals `/usr/bin/az` of `sh -c '…'`, valt erbuiten. Ze voorkomen vergissingen, geen opzet.
+- Bijwerking: ook `cat` of `grep` op `dev-hervat.sh` en `dev-pauze.sh` via Bash wordt geweigerd, en ook `dev-pauze.sh --status`, dat alleen leest. Lezen met de Read-tool werkt wel.
 
-## dev-aan, dev-uit en de toolbox: voorlopig vanuit Cloud Shell
+## Pauzeren, hervatten en de toolbox: voorlopig vanuit Cloud Shell
 
-Na het intrekken van Contributor kan de Codespace `infra/scripts/dev-aan.sh`, `dev-uit.sh` en `toolbox.sh` niet meer draaien: die deployen, verwijderen of doen `exec`. Draai ze vanuit Cloud Shell:
+Na het intrekken van Contributor kan de Codespace `infra/scripts/dev-hervat.sh`, `dev-pauze.sh` en `toolbox.sh` niet meer draaien: die deployen, verwijderen of doen `exec`. Alleen `dev-pauze.sh --status` werkt er, als je het zelf in de terminal draait. Draai de rest vanuit Cloud Shell:
 
 ```bash
 az account set -s cockpit-dev
 git clone https://github.com/CherryMedia1/makelaarscockpit.git 2>/dev/null || git -C makelaarscockpit pull
 cd makelaarscockpit
-bash infra/scripts/dev-aan.sh      # of dev-uit.sh, toolbox.sh
+bash infra/scripts/dev-hervat.sh   # of dev-pauze.sh, toolbox.sh
 ```
 
 Een workflow in GitHub Actions moet dit vervangen (#38).

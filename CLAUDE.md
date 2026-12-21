@@ -32,7 +32,7 @@ Toets elk voorstel hieraan. Raakt een wijziging een van deze regels, zeg dat dan
 ## Commando's
 npm install · npm run lint · npm run typecheck · npm run test
 Infra dev: az deployment group create -g rg-cockpit-dev-neu -f infra/bicep/main.bicep -p infra/bicep/dev.bicepparam
-Dev zuinig / aan: infra/scripts/dev-uit.sh · infra/scripts/dev-aan.sh (NAT Gateway via natGatewayEnabled in dev.bicepparam)
+Dev pauzeren / hervatten: infra/scripts/dev-pauze.sh [--nat-uit | --status] · infra/scripts/dev-hervat.sh (NAT Gateway via natGatewayEnabled in dev.bicepparam)
 
 ## Uitwerking van regel 9
 - BRAND.md geldt voor kleuren, typografie, componenten en tone of voice.
