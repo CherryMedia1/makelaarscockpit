@@ -14,7 +14,7 @@ Kosten: de NAT Gateway moet aan staan (€ 28 per maand). De container staat sta
 
 ## Gebruik
 
-1. Zorg dat dev aan staat (`infra/scripts/dev-aan.sh` als je hem had uitgezet).
+1. Zorg dat dev aan staat (`infra/scripts/dev-hervat.sh` als je hem had gepauzeerd).
 2. Open de shell:
    ```
    infra/scripts/toolbox.sh
@@ -37,6 +37,6 @@ Bij elk token in het Realworks-dashboard volstaat nu `134.149.33.214/32`. Laptop
 
 - `az containerapp exec` vraagt de extensie "containerapp"; de CLI installeert die vanzelf, bevestig met y.
 - Replica komt niet op "Running": kijk met `az containerapp logs show -g rg-cockpit-dev-neu -n ca-toolbox-cockpit-dev-neu --tail 50`.
-- IP is niet 134.149.33.214: NAT Gateway staat uit (`natGatewayEnabled` in dev.bicepparam) of `dev-uit.sh` heeft hem verwijderd; draai `dev-aan.sh`.
+- IP is niet 134.149.33.214: NAT Gateway staat uit (`natGatewayEnabled` in dev.bicepparam) of `dev-pauze.sh --nat-uit` heeft hem verwijderd; draai `dev-hervat.sh`.
 - Realworks 403 "buiten het toegestane IP bereik": het vaste IP staat niet bij dát token op de whitelist.
 - Wil je tóch een VM: `docs/handleiding-dev-vm.md`, zodra Azure een VM-maat toestaat.

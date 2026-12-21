@@ -198,7 +198,7 @@ Volgorde, één issue en één PR per stap:
 - Doel: **≤ €3 aan AI per dossier**.
 - Log per stap het tokenverbruik naar `intake_verbruik` (tenant, dossier, stap, model, input_tokens, output_tokens, kosten_eur).
 - Waarschuw bij overschrijding van €5 per dossier.
-- Vaste kosten van Foundry en Content Understanding in dev komen in ADR-014 en worden meegenomen in `dev-uit.sh` waar dat kan.
+- Vaste kosten van Foundry en Content Understanding in dev komen in ADR-014 en worden meegenomen in `dev-pauze.sh` waar dat kan.
 
 ## 10. Werkwijze voor Claude Code
 

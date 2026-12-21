@@ -2,9 +2,9 @@
 
 Doel: alles wat je richting Realworks doet, komt van het vaste adres 134.149.33.214, ongeacht waar je laptop staat. Je werkt via VS Code Remote-SSH op een kleine Linux-VM in het VNet van dev; Claude Code draait op die VM. Je laptop is dan alleen nog een scherm.
 
-De bestanden staan al klaar: `infra/bicep/modules/devvm.bicep` (VM, netwerkkaart, publiek IP voor SSH, NSG met alleen poort 22), schakelaars in `infra/bicep/dev.bicepparam`, `infra/scripts/devvm-setup.sh` (eenmalige inrichting op de VM) en aanpassingen in `dev-uit.sh` / `dev-aan.sh` (VM mee uit en aan).
+De bestanden staan al klaar: `infra/bicep/modules/devvm.bicep` (VM, netwerkkaart, publiek IP voor SSH, NSG met alleen poort 22), schakelaars in `infra/bicep/dev.bicepparam`, `infra/scripts/devvm-setup.sh` (eenmalige inrichting op de VM) en aanpassingen in `dev-pauze.sh` / `dev-hervat.sh` (VM mee uit en aan).
 
-Kosten als alles aan staat: VM ongeveer € 60 per maand (D2as_v5, 2 vCPU, 8 GiB; goedkopere B-maten weigert Azure voor deze subscription), publiek IP € 3, NAT Gateway € 28. Met `dev-uit.sh` blijft daar ongeveer € 3 (schijf) plus het IP van over, dus dealloceer de VM als je niet werkt.
+Kosten als alles aan staat: VM ongeveer € 60 per maand (D2as_v5, 2 vCPU, 8 GiB; goedkopere B-maten weigert Azure voor deze subscription), publiek IP € 3, NAT Gateway € 28. Met `dev-pauze.sh --nat-uit` blijft daar ongeveer € 3 (schijf) plus het IP van over, dus dealloceer de VM als je niet werkt.
 
 ---
 
@@ -20,7 +20,7 @@ Gecontroleerd op 2026-09-28 voor subscription cockpit-dev in North Europe:
 | standardBasv2Family (B2als_v2) | goedkoop | quotum 0, automatische verhoging geweigerd ("ContactSupport") |
 | standardDASv5Family (D2as_v5, 2 vCPU, 8 GiB) | ± € 60 per maand aan, € 0 gedealloceerd | quotum 0, alleen quotumfout: **dit aanvragen** |
 
-De VM-maat staat daarom op `Standard_D2as_v5` (`devVmSize` in `infra/bicep/dev.bicepparam`). Omdat je de VM met `dev-uit.sh` dealloceert als je niet werkt, betaal je alleen de uren dat hij aan staat (€ 0,08 per uur).
+De VM-maat staat daarom op `Standard_D2as_v5` (`devVmSize` in `infra/bicep/dev.bicepparam`). Omdat je de VM met `dev-pauze.sh` dealloceert als je niet werkt, betaal je alleen de uren dat hij aan staat (€ 0,08 per uur).
 
 1. Portal → "Help + support" → "Create a support request".
 2. Issue type: **Service and subscription limits (quotas)**. Subscription: cockpit-dev. Quota type: **Compute-VM (cores-vCPUs) subscription limit increases**.
@@ -123,8 +123,8 @@ infra/scripts/realworks-test.sh cr /wonen/v3/objecten
 
 ## Dagelijks gebruik
 
-- Stoppen als je klaar bent: `infra/scripts/dev-uit.sh` (dealloceert de VM, stopt Postgres, verwijdert de NAT Gateway). Let op: zonder NAT Gateway gaat de VM niet via het vaste IP naar buiten, dus `dev-aan.sh` is nodig voordat je Realworks aanroept.
-- Starten: `infra/scripts/dev-aan.sh` (start de VM en Postgres, deployt de Bicep, wat de NAT Gateway terugzet). Het VM-IP voor SSH blijft hetzelfde.
+- Stoppen als je klaar bent: `infra/scripts/dev-pauze.sh` (dealloceert de VM, stopt Postgres en zet het schema van de sync-job uit; met `--nat-uit` verwijdert het ook de NAT Gateway). Let op: zonder NAT Gateway gaat de VM niet via het vaste IP naar buiten, dus `dev-hervat.sh` is nodig voordat je Realworks aanroept.
+- Starten: `infra/scripts/dev-hervat.sh` (start de VM en Postgres, zet het schema van de sync-job terug en deployt de Bicep als de NAT Gateway ontbreekt). Het VM-IP voor SSH blijft hetzelfde.
 - De VM heeft de managed identity `id-cockpit-dev-neu`; `az login --identity` geeft daarmee leesrechten op Key Vault zonder je eigen account, handig voor scripts.
 
 ## Als iets vastloopt

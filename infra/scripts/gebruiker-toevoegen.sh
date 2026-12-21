@@ -31,5 +31,5 @@ for _ in $(seq 1 40); do
   sleep 8
 done
 echo "status: $status"
-[[ "$status" == "Succeeded" ]] || { echo "Mislukt. Staat dev aan (infra/scripts/dev-aan.sh)?" >&2; exit 1; }
+[[ "$status" == "Succeeded" ]] || { echo "Mislukt. Staat dev aan (infra/scripts/dev-hervat.sh)?" >&2; exit 1; }
 echo "Gebruiker toegevoegd of bijgewerkt voor kantoor '$TENANT'."

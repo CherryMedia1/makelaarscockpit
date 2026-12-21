@@ -13,4 +13,4 @@ De handleiding en CLAUDE.md noemen Azure Functions voor webhooks en sync, en een
 - Minder bewegende delen voor de pilot: één web-container en drie jobs in plaats van web, API en Functions.
 - `apps/api` blijft leeg tot punt 3 verandert; CLAUDE.md is hierop aangepast.
 - Domeinlogica en queries zitten in packages, dus verplaatsen naar een API is later geen herbouw.
-- Een job die Realworks aanroept vereist dat de NAT Gateway aan staat; met `dev-uit.sh` is dat niet zo, dus eerst `dev-aan.sh`.
+- Een job die Realworks aanroept vereist dat de NAT Gateway aan staat; na `dev-pauze.sh --nat-uit` is dat niet zo, dus eerst `dev-hervat.sh`.

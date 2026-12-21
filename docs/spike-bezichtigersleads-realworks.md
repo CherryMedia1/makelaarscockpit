@@ -92,7 +92,7 @@ Het detail werkte met een van beide bedrijfscodes (935585 of 935773); ronde 2 la
 
 ## Ronde 1 (uitgevoerd 2026-11-09)
 
-`rw` print de eerste 800 tekens van een antwoord, en daar staan persoonsgegevens in. Gebruik daarom de scripts hieronder: ze tonen alleen veldnamen, types en aantallen. Bij velden met marketing, mailing of vrijgave in de naam tonen ze ook de waarde, maar alleen als het een korte enum of boolean is. Starten met `infra/scripts/dev-aan.sh`, dan `infra/scripts/toolbox.sh`, of via Cloud Shell (zie de handleiding). Plak in de toolbox-shell:
+`rw` print de eerste 800 tekens van een antwoord, en daar staan persoonsgegevens in. Gebruik daarom de scripts hieronder: ze tonen alleen veldnamen, types en aantallen. Bij velden met marketing, mailing of vrijgave in de naam tonen ze ook de waarde, maar alleen als het een korte enum of boolean is. Starten met `infra/scripts/dev-hervat.sh`, dan `infra/scripts/toolbox.sh`, of via Cloud Shell (zie de handleiding). Plak in de toolbox-shell:
 
 ```bash
 az account show -o none 2>/dev/null || az login --identity --client-id "$AZURE_CLIENT_ID" -o none

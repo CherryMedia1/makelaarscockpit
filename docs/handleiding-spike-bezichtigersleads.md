@@ -9,10 +9,10 @@ Wat je zelf moet doen om stap 0 van "Bezichtigersleads" af te ronden, waar het s
 | Stap | Commando | Klaar als |
 |---|---|---|
 | Inloggen bij Azure | in **Azure Cloud Shell** (portal.azure.com, `>_`, Bash), niet in de Codespace: daar draait `az` als service principal met alleen leesrechten (ADR-017). `az account set -s cockpit-dev` | `az account show --query name -o tsv` geeft `cockpit-dev` |
-| Dev aanzetten (NAT Gateway, nodig voor het vaste IP) | `infra/scripts/dev-aan.sh` | script meldt klaar |
+| Dev aanzetten (NAT Gateway, nodig voor het vaste IP) | `infra/scripts/dev-hervat.sh` | script meldt klaar |
 | Toolbox openen | `infra/scripts/toolbox.sh` | je zit in een `bash`-shell in de container |
 
-Blokkeert Entra de apparaatcode (AADSTS530035, security defaults), doe stap 1 en 2 dan in **Azure Cloud Shell** (portal.azure.com, het `>_`-icoon, Bash). Daar ben je al ingelogd: `az account set -s cockpit-dev`, `gh auth login`, `gh repo clone CherryMedia1/makelaarscockpit`, `cd makelaarscockpit`, dan `bash infra/scripts/dev-aan.sh` en `bash infra/scripts/toolbox.sh`.
+Blokkeert Entra de apparaatcode (AADSTS530035, security defaults), doe stap 1 en 2 dan in **Azure Cloud Shell** (portal.azure.com, het `>_`-icoon, Bash). Daar ben je al ingelogd: `az account set -s cockpit-dev`, `gh auth login`, `gh repo clone CherryMedia1/makelaarscockpit`, `cd makelaarscockpit`, dan `bash infra/scripts/dev-hervat.sh` en `bash infra/scripts/toolbox.sh`.
 
 Open de toolbox maar één keer en doe alles in die ene sessie. Te veel losse sessies geeft 429 van Azure.
 
@@ -80,7 +80,7 @@ Stuur vanuit de gedeelde mailbox naar je Realworks-contactpersoon of de partners
 
 ## 7. Afsluiten
 
-- `infra/scripts/dev-uit.sh` als je vandaag verder niets in dev doet.
+- `infra/scripts/dev-pauze.sh` als je vandaag verder niets in dev doet.
 - Plak in de chat:
 
 ```

@@ -56,4 +56,4 @@ jobs:
             sleep 10
           done
           az containerapp job logs show -g "$RG" -n "$JOB" --execution "$EXEC" --container migratie --format text || true
-          test "$STATUS" = "Succeeded" || { echo "::error::migraties mislukt (staat Postgres aan? draai infra/scripts/dev-aan.sh)"; exit 1; }
+          test "$STATUS" = "Succeeded" || { echo "::error::migraties mislukt (staat Postgres aan? draai infra/scripts/dev-hervat.sh)"; exit 1; }

@@ -1,6 +1,27 @@
 # infra/scripts
 
-Hulpscripts voor de dev-omgeving: `dev-uit.sh` en `dev-aan.sh` (kosten), `realworks-token-opslaan.sh` (token naar Key Vault), `realworks-test.sh` (eerste GET vanaf de laptop), `toolbox.sh` (shell vanaf het vaste IP; `toolbox-rw.sh` draait daarin), `devvm-setup.sh` (ontwikkel-VM, geparkeerd).
+Hulpscripts voor de dev-omgeving: `dev-pauze.sh` en `dev-hervat.sh` (kosten, zie hieronder), `realworks-token-opslaan.sh` (token naar Key Vault), `realworks-test.sh` (eerste GET vanaf de laptop), `toolbox.sh` (shell vanaf het vaste IP; `toolbox-rw.sh` draait daarin), `devvm-setup.sh` (ontwikkel-VM, geparkeerd).
+
+## Dev pauzeren en hervatten (issue #62)
+
+Draai ze in Cloud Shell als jezelf; de Codespace heeft er de rechten niet voor (`docs/runbooks/azure-sp-claudecode.md`). Alleen `--status` werkt ook in de Codespace.
+
+| Commando | Wat het doet |
+|---|---|
+| `dev-pauze.sh` | Zet het schema van de jobs uit, stopt Postgres, de toolbox en de VM. De NAT Gateway blijft staan. |
+| `dev-pauze.sh --nat-uit` | Idem, en verwijdert de NAT Gateway (ongeveer € 28 per maand). |
+| `dev-pauze.sh --status` | Toont de stand en wijzigt niets. |
+| `dev-hervat.sh` | Start Postgres en de VM, zet het schema van de jobs terug en deployt de Bicep als de NAT Gateway ontbreekt. |
+| `dev-hervat.sh --deploy` | Idem, en deployt de Bicep altijd. |
+
+- **Alleen dev.** De scripts weigeren als de resourcegroep niet `rg-cockpit-dev-<regio>` heet of de subscription niet `cockpit-dev` is (`_dev-omgeving.sh`).
+- **Herstart na 7 dagen.** Azure start een gestopte Postgres-server na 7 dagen vanzelf. `--status` toont de datum en waarschuwt als de server draait terwijl er een pauze is vastgelegd. Draai dan `dev-pauze.sh` opnieuw. Automatisch opnieuw stoppen hoort bij #38.
+- **Schema van de jobs.** Een job heeft geen uit-schakelaar. Pauzeren zet de cron op 31 februari en bewaart het oude schema in de tag `pauze-schema` op de job. Een run van de workflow deploy-apps-dev zet het schema uit `apps.bicep` terug, ook tijdens een pauze.
+- **NAT Gateway.** Hervatten zet hem terug volgens `natGatewayEnabled` in `infra/bicep/dev.bicepparam`. Het publieke IP `pip-nat-cockpit-dev-neu` wordt nooit aangeraakt; beide scripts controleren aan het eind dat het bestaat.
+- **Uitvoer.** Alleen resourcenamen en status.
+- **Na een pauze:** `docs/handleidingen/realworks-webhook-na-pauze.md`.
+
+Getest: syntax, shellcheck, de weigering bij een verkeerde resourcegroep en `--status` tegen dev. Niet getest: pauzeren en hervatten zelf. Onzeker zijn vooral of Azure de cron `0 0 31 2 *` accepteert en of `az tag update --operation Delete` de tags weghaalt. Mislukt het eerste, dan meldt het script dat en blijft het schema aan.
 
 ## Inventarisatie van klantdata in dev (issue #39)
 
