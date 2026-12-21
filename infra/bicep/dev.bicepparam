@@ -25,6 +25,12 @@ param intakeEnabled = true
 // handmatige toewijzing in de portal en zet dit op false.
 param foundryRolHandmatig = true
 
+// Assistent (spike #61, ADR-021): Foundry-project assistent met verbinding naar de MCP-server. Kosten per token; zonder gebruik nul.
+param assistentEnabled = true
+
+// Proef-MCP-server voor spike #61 (ADR-021): meldt welke headers Foundry meestuurt. Tijdelijk; zet op false na de proef.
+param mcpProefEnabled = true
+
 // Menselijke beheerder in dev: Entra-beheerder op Postgres en Key Vault Secrets Officer.
 // Zet beide op '' als je dat niet wilt; de apps werken via de managed identity.
 param adminObjectId = '5ea0a0fb-3469-4a13-b138-fff365379ce7'
