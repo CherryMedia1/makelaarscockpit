@@ -249,3 +249,4 @@ Als je (Claude Code) UI bouwt voor MakelaarsCockpit:
 6. Controleer contrast met de tabel in §3; oker nooit als tekst op licht.
 7. Ondersteun donkere modus via `[data-theme="dark"]` op `<html>`; alle tokens schakelen mee.
 8. Teksten in het Nederlands, jij-vorm, volgens §8.
+9. shadcn/ui in `apps/web` (ADR-022): de koppeling van shadcn's variabelen aan deze tokens staat in `apps/web/src/styles/shadcn-theme.css`. Daar geldt hetzelfde: alleen verwijzingen naar tokens, geen kleurwaarden. `bg-accent` is daar het hover-vlak (primary-subtle); gebruik voor baksteen `bg-accent-strong`, `text-accent-text` of `bg-accent-subtle`. Importeer `cn` uit `@/lib/utils`.
