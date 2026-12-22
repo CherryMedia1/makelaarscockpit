@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft } from "lucide-react";
 import { berekenVerkoop, type RuweVerkoopInvoer } from "@makelaarscockpit/domain";
-import { Label, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Label, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { haalVerkoop, type VerkoopDetail } from "@/lib/verkoop-invoer";
 import { kostenregelToevoegen, kostenregelVerwijderen, verkoopOpslaan } from "../acties";
 import { VerkoopFormulier } from "../verkoop-formulier";
@@ -64,9 +65,9 @@ export default async function Verkoop({ params, searchParams }: { params: Promis
       {opgeslagen === "1" && (
         <Melding titel="Opgeslagen">
           De omzet van deze verkoop telt nu mee op het dashboard.{" "}
-          <Link href="/verkoop" className={`${knopKlassen("ghost")} h-auto px-1 py-0`}>
+          <Button asChild variant="ghost" className="h-auto px-1 py-0"><Link href="/verkoop">
             Naar Verkoop en omzet
-          </Link>
+          </Link></Button>
         </Melding>
       )}
 

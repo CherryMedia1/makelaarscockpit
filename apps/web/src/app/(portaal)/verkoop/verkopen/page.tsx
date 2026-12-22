@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { ClipboardList, Plus } from "lucide-react";
-import { Kaart, Label, LegeStaat, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, Label, LegeStaat, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { datum, euro } from "@/lib/format";
 import { haalVerkopenOverzicht, type VerkoopOverzichtRegel } from "@/lib/verkoop-invoer";
 
@@ -23,10 +24,10 @@ export default async function Verkopen({ searchParams }: { searchParams: Promise
   return (
     <>
       <PaginaKop titel="Verkopen" toelichting={`Alle omzetregels vanaf ${vanafJaar}. Vul per verkoop de courtage, de opstartnota en de verdeling in.`}>
-        <Link href="/verkoop/verkopen/nieuw" className={knopKlassen("primair")}>
+        <Button asChild><Link href="/verkoop/verkopen/nieuw">
           <Plus aria-hidden size={18} strokeWidth={2} />
           Omzetregel toevoegen
-        </Link>
+        </Link></Button>
       </PaginaKop>
 
       {isVoorbeeld && (
@@ -36,12 +37,12 @@ export default async function Verkopen({ searchParams }: { searchParams: Promise
       )}
 
       <div className="flex gap-2" role="tablist" aria-label="Filter">
-        <Link href="/verkoop/verkopen" role="tab" aria-selected={filter === "alle"} className={knopKlassen(filter === "alle" ? "secundair" : "ghost")}>
+        <Button asChild variant={filter === "alle" ? "secondary" : "ghost"}><Link href="/verkoop/verkopen" role="tab" aria-selected={filter === "alle"}>
           Alle ({regels.length})
-        </Link>
-        <Link href="/verkoop/verkopen?filter=open" role="tab" aria-selected={filter === "open"} className={knopKlassen(filter === "open" ? "secundair" : "ghost")}>
+        </Link></Button>
+        <Button asChild variant={filter === "open" ? "secondary" : "ghost"}><Link href="/verkoop/verkopen?filter=open" role="tab" aria-selected={filter === "open"}>
           Courtage nog invullen ({open.length})
-        </Link>
+        </Link></Button>
       </div>
 
       {getoond.length === 0 ? (

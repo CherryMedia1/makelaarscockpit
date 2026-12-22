@@ -3,7 +3,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { ClipboardCheck, Save } from "lucide-react";
 import { OPEN_STATUSSEN, WAARDEBEPALING_STATUSSEN, WAARDEBEPALING_STATUS_LABEL, type WaardebepalingStatus } from "@makelaarscockpit/domain";
-import { Kaart, KpiTegel, Label, LegeStaat, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, KpiTegel, Label, LegeStaat, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Invoer, Keuze } from "@/components/formulier";
 import { StaafGrafiek } from "@/components/grafieken";
 import { MAANDEN_KORT, aantal, datum, procent } from "@/lib/format";
@@ -143,12 +144,12 @@ export default async function Waardebepalingen({ searchParams }: { searchParams:
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-h3">Uitkomst per waardebepaling</h2>
         <div className="flex gap-2" role="tablist" aria-label="Filter">
-          <Link href="/waardebepalingen" role="tab" aria-selected={filter === "alle"} className={knopKlassen(filter === "alle" ? "secundair" : "ghost")}>
+          <Button asChild variant={filter === "alle" ? "secondary" : "ghost"}><Link href="/waardebepalingen" role="tab" aria-selected={filter === "alle"}>
             Dit jaar ({ditJaar.length})
-          </Link>
-          <Link href="/waardebepalingen?filter=open" role="tab" aria-selected={filter === "open"} className={knopKlassen(filter === "open" ? "secundair" : "ghost")}>
+          </Link></Button>
+          <Button asChild variant={filter === "open" ? "secondary" : "ghost"}><Link href="/waardebepalingen?filter=open" role="tab" aria-selected={filter === "open"}>
             Nog open ({open.length})
-          </Link>
+          </Link></Button>
         </div>
       </div>
 
@@ -203,10 +204,10 @@ export default async function Waardebepalingen({ searchParams }: { searchParams:
                     <td className="px-6 py-2 text-right">
                       <form id={`f-${w.id}`} action={waardebepalingBijwerken.bind(null, w.id)}>
                         <input type="hidden" name="terug" value={terug} />
-                        <button type="submit" className={`${knopKlassen("ghost")} px-2`} aria-label="Uitkomst opslaan">
+                        <Button type="submit" variant="ghost" className="px-2" aria-label="Uitkomst opslaan">
                           <Save aria-hidden size={18} strokeWidth={1.75} />
                           Opslaan
-                        </button>
+                        </Button>
                       </form>
                     </td>
                   </tr>

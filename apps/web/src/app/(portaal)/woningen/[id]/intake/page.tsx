@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft, ClipboardList, FileUp } from "lucide-react";
-import { Kaart, Label, LegeStaat, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, Label, LegeStaat, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Keuze, Veld } from "@/components/formulier";
 import { datum } from "@/lib/format";
 import { haalIntake, type IntakeBron } from "@/lib/intake";
@@ -63,7 +64,7 @@ export default async function Intake({ params, searchParams }: { params: Promise
             Start de intake om het gespreksverslag, het transcript en de checklist te verzamelen. Daaruit ontstaat het woningprofiel.
           </LegeStaat>
           <form action={intakeStarten.bind(null, woning.id)}>
-            <button type="submit" className={knopKlassen("primair")}>Intake starten</button>
+            <Button type="submit">Intake starten</Button>
           </form>
         </>
       ) : dossier.status === "opgeschoond" ? (
@@ -91,10 +92,10 @@ export default async function Intake({ params, searchParams }: { params: Promise
                     className="text-body-sm file:mr-3 file:h-10 file:rounded-md file:border-[1.5px] file:border-primary file:bg-surface file:px-4 file:font-semibold file:text-primary hover:file:bg-primary-subtle"
                   />
                 </Veld>
-                <button type="submit" className={`${knopKlassen("primair")} w-fit`}>
+                <Button type="submit" className="w-fit">
                   <FileUp aria-hidden size={18} strokeWidth={2} />
                   Uploaden
-                </button>
+                </Button>
               </form>
             </Kaart>
 
@@ -102,9 +103,9 @@ export default async function Intake({ params, searchParams }: { params: Promise
               <p className="mb-4 text-body-sm text-text-muted">
                 {checklistVelden === 0 ? "Nog niets ingevuld." : `${checklistVelden} ${checklistVelden === 1 ? "veld" : "velden"} ingevuld.`}
               </p>
-              <Link href={`/woningen/${woning.id}/intake/checklist`} className={knopKlassen("secundair")}>
+              <Button asChild variant="secondary"><Link href={`/woningen/${woning.id}/intake/checklist`}>
                 {checklistVelden === 0 ? "Checklist invullen" : "Checklist bijwerken"}
-              </Link>
+              </Link></Button>
             </Kaart>
           </div>
 
@@ -114,15 +115,15 @@ export default async function Intake({ params, searchParams }: { params: Promise
               <Label soort="info">{telling("voorstel")} voorstel</Label>
               <Label soort={telling("conflict") > 0 ? "accent" : "neutraal"}>{telling("conflict")} conflict</Label>
             </div>
-            <Link href={`/woningen/${woning.id}/intake/profiel`} className={knopKlassen(telling("voorstel") + telling("conflict") > 0 ? "primair" : "secundair")}>
+            <Button asChild variant={telling("voorstel") + telling("conflict") > 0 ? "default" : "secondary"}><Link href={`/woningen/${woning.id}/intake/profiel`}>
               {telling("voorstel") + telling("conflict") > 0 ? "Profiel beoordelen" : "Profiel bekijken"}
-            </Link>
+            </Link></Button>
           </Kaart>
 
           <Kaart titel="Woningtekst" toelichting="Een verkooptekst in de stijl van het kantoor, uit de bevestigde velden en jouw steekwoorden.">
-            <Link href={`/woningen/${woning.id}/intake/tekst`} className={knopKlassen("secundair")}>
+            <Button asChild variant="secondary"><Link href={`/woningen/${woning.id}/intake/tekst`}>
               Naar de woningtekst
-            </Link>
+            </Link></Button>
           </Kaart>
 
           <Kaart titel="Bronnen">
@@ -150,7 +151,7 @@ export default async function Intake({ params, searchParams }: { params: Promise
                         <td className="px-6 text-right">
                           {b.opnieuwMogelijk && (
                             <form action={bronOpnieuwVerwerken.bind(null, woning.id, b.id)}>
-                              <button type="submit" className={knopKlassen("ghost")}>Opnieuw verwerken</button>
+                              <Button type="submit" variant="ghost">Opnieuw verwerken</Button>
                             </form>
                           )}
                         </td>

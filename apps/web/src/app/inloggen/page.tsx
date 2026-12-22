@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Melding, knopKlassen } from "@/components/basis";
+import { Melding } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { microsoftBeschikbaar } from "@/lib/inlog/microsoft";
 import { inloglinkAanvragen } from "./acties";
 
@@ -31,9 +32,9 @@ export default async function Inloggen({ searchParams }: { searchParams: Promise
 
       {microsoftBeschikbaar() && (
         <>
-          <a href="/api/inloggen/microsoft" className={knopKlassen("primair", true)}>
+          <Button asChild className="w-full"><a href="/api/inloggen/microsoft">
             Inloggen met Microsoft
-          </a>
+          </a></Button>
           <div className="flex items-center gap-3 text-caption text-text-muted">
             <span className="h-px flex-1 bg-border" />
             of met een link per e-mail
@@ -55,9 +56,9 @@ export default async function Inloggen({ searchParams }: { searchParams: Promise
           placeholder="naam@kantoor.nl"
           className="h-10 rounded-md border border-border-strong bg-surface px-3 text-body outline-none transition-colors duration-150 focus:border-primary"
         />
-        <button type="submit" className={knopKlassen(microsoftBeschikbaar() ? "secundair" : "primair", true)}>
+        <Button type="submit" variant={microsoftBeschikbaar() ? "secondary" : "default"} className="w-full">
           Stuur mij een inloglink
-        </button>
+        </Button>
       </form>
 
       <p className="text-body-sm text-text-muted">Alleen medewerkers die door hun kantoor zijn toegevoegd kunnen inloggen.</p>

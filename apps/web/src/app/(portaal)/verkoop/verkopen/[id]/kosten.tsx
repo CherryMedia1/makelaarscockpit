@@ -4,7 +4,8 @@
 import { useActionState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { resultaatPerWoning, type KostenSoort } from "@makelaarscockpit/domain";
-import { Melding, knopKlassen } from "@/components/basis";
+import { Melding } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Invoer, Keuze, Veld } from "@/components/formulier";
 import { datum, euro } from "@/lib/format";
 import type { Kostenregel } from "@/lib/verkoop-invoer";
@@ -96,10 +97,10 @@ export function Kosten({ kosten, omzetExBtw, toevoegen, verwijderen }: Props) {
         <Veld id="kosten-datum" label="Datum" fout={f.datum}>
           <Invoer id="kosten-datum" name="datum" type="date" defaultValue={w?.datum ?? vandaag} fout={f.datum} />
         </Veld>
-        <button type="submit" disabled={bezig} className={knopKlassen("secundair")}>
+        <Button type="submit" disabled={bezig} variant="secondary">
           <Plus aria-hidden size={18} strokeWidth={2} />
           {bezig ? "Bezig…" : "Toevoegen"}
-        </button>
+        </Button>
       </form>
 
       <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-body-sm sm:grid-cols-4">

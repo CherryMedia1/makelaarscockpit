@@ -4,7 +4,8 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft, Check, ExternalLink, Pencil, X } from "lucide-react";
 import { profielOverzicht, toonWaarde, type VeldOverzicht } from "@makelaarscockpit/ai";
-import { Kaart, Label, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, Label, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Foutregel, Invoer } from "@/components/formulier";
 import { haalIntake, tijdAnker, type IntakeVeld } from "@/lib/intake";
 import { BRON_LABEL } from "@/lib/intake-bestanden";
@@ -66,16 +67,16 @@ function Rij({ rij, ctx }: { rij: IntakeVeld; ctx: Context }) {
       {rij.status !== "bevestigd" && !ctx.alleenLezen && (
         <div className="flex gap-2">
           <form action={knop("bevestigen")}>
-            <button type="submit" className={knopKlassen("secundair")}>
+            <Button type="submit" variant="secondary">
               <Check aria-hidden size={16} strokeWidth={2} />
               Bevestigen
-            </button>
+            </Button>
           </form>
           <form action={knop("afwijzen")}>
-            <button type="submit" className={knopKlassen("ghost")}>
+            <Button type="submit" variant="ghost">
               <X aria-hidden size={16} strokeWidth={2} />
               Afwijzen
-            </button>
+            </Button>
           </form>
         </div>
       )}
@@ -109,7 +110,7 @@ function Veldblok({ veld, ctx }: { veld: VeldOverzicht<IntakeVeld>; ctx: Context
               <Invoer id={`${anker}-waarde`} name="waarde" defaultValue={toonWaarde(basis.waarde)} aria-label={`Juiste waarde voor ${veld.label}`} fout={fout} autoComplete="off" />
               {fout && <Foutregel id={`${anker}-waarde-fout`}>{fout}</Foutregel>}
             </div>
-            <button type="submit" className={knopKlassen("secundair")}>Opslaan als bevestigd</button>
+            <Button type="submit" variant="secondary">Opslaan als bevestigd</Button>
           </form>
         </details>
       )}

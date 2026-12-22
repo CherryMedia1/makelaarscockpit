@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft, ClipboardList, Lock } from "lucide-react";
 import { STAP_STATUSSEN, STAP_STATUS_LABEL, WONING_FASE_LABEL, stappenVoorSpoor, voortgang } from "@makelaarscockpit/domain";
-import { Kaart, Label, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, Label, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Invoer, Keuze } from "@/components/formulier";
 import { StapTeken, stapOmschrijving } from "@/components/stap-status";
 import { euro } from "@/lib/format";
@@ -59,16 +60,16 @@ export default async function Woning({ params, searchParams }: { params: Promise
               <option key={m.id} value={m.id}>{m.naam}</option>
             ))}
           </Keuze>
-          <button type="submit" className={knopKlassen("secundair")}>Opslaan</button>
+          <Button type="submit" variant="secondary">Opslaan</Button>
         </form>
       </Kaart>
 
       {intake && spoor === "verkoop" && (
         <Kaart titel="Intake" toelichting="Gespreksverslag, transcript en checklist verzamelen tot een woningprofiel.">
-          <Link href={`/woningen/${woning.id}/intake`} className={knopKlassen("secundair")}>
+          <Button asChild variant="secondary"><Link href={`/woningen/${woning.id}/intake`}>
             <ClipboardList aria-hidden size={18} strokeWidth={2} />
             Naar de intake
-          </Link>
+          </Link></Button>
         </Kaart>
       )}
 
@@ -101,7 +102,7 @@ export default async function Woning({ params, searchParams }: { params: Promise
                       ))}
                     </Keuze>
                     <Invoer name="datum" type="date" defaultValue={s.bron === "handmatig" ? (s.datum ?? "") : ""} aria-label={`Datum van ${def.label}`} className="w-40" />
-                    <button type="submit" className={knopKlassen("ghost")}>Opslaan</button>
+                    <Button type="submit" variant="ghost">Opslaan</Button>
                   </form>
                 )}
               </li>

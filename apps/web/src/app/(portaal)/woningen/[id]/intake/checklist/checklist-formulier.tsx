@@ -5,7 +5,8 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import type { Formuliergroep, Formulierveld } from "@makelaarscockpit/ai";
-import { Kaart, Melding, knopKlassen } from "@/components/basis";
+import { Kaart, Melding } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Foutregel, Invoer, Keuze, Selectievakje, Tekstvak, Veld } from "@/components/formulier";
 import type { ChecklistStand } from "../acties";
 
@@ -98,10 +99,10 @@ export function ChecklistFormulier({ actie, groepen, terugNaar }: Props) {
       })}
 
       <div className="flex flex-wrap gap-3">
-        <button type="submit" disabled={bezig} className={knopKlassen("primair")}>
+        <Button type="submit" disabled={bezig}>
           {bezig ? "Bezig met opslaan…" : "Checklist opslaan"}
-        </button>
-        <Link href={terugNaar} className={knopKlassen("ghost")}>Annuleren</Link>
+        </Button>
+        <Button asChild variant="ghost"><Link href={terugNaar}>Annuleren</Link></Button>
       </div>
     </form>
   );

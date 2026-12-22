@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft, Download, PenLine, RefreshCw, TriangleAlert } from "lucide-react";
 import type { Tekstcontrole } from "@makelaarscockpit/domain";
-import { Kaart, Label, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, Label, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Invoer, Keuze, Tekstvak, Veld } from "@/components/formulier";
 import { datum } from "@/lib/format";
 import { haalWoningtekst } from "@/lib/woningtekst";
@@ -117,11 +118,11 @@ export default async function Woningtekst({ params, searchParams }: { params: Pr
               </Veld>
               {bewerkbaar && (
                 <div className="flex flex-wrap gap-3">
-                  <button type="submit" formAction={steekwoordenOpslaan.bind(null, id, true)} className={knopKlassen("primair")}>
+                  <Button type="submit" formAction={steekwoordenOpslaan.bind(null, id, true)}>
                     <PenLine aria-hidden size={18} strokeWidth={2} />
                     {laatste ? "Opnieuw schrijven" : "Tekst schrijven"}
-                  </button>
-                  <button type="submit" className={knopKlassen("ghost")}>Alleen opslaan</button>
+                  </Button>
+                  <Button type="submit" variant="ghost">Alleen opslaan</Button>
                 </div>
               )}
             </form>
@@ -157,10 +158,10 @@ export default async function Woningtekst({ params, searchParams }: { params: Pr
                 </Veld>
                 <Controles lijst={perSectie("inleiding")} />
                 {bewerkbaar && (
-                  <button type="submit" formAction={sectieOpnieuw.bind(null, id, "inleiding")} className={`${knopKlassen("ghost")} w-fit`}>
+                  <Button type="submit" formAction={sectieOpnieuw.bind(null, id, "inleiding")} variant="ghost" className="w-fit">
                     <RefreshCw aria-hidden size={16} strokeWidth={2} />
                     Inleiding opnieuw schrijven
-                  </button>
+                  </Button>
                 )}
               </div>
               {laatste.inhoud.secties.map((s, i) => (
@@ -175,15 +176,15 @@ export default async function Woningtekst({ params, searchParams }: { params: Pr
                   </Veld>
                   <Controles lijst={perSectie(s.sectie)} />
                   {bewerkbaar && (
-                    <button type="submit" formAction={sectieOpnieuw.bind(null, id, s.sectie)} className={`${knopKlassen("ghost")} w-fit`}>
+                    <Button type="submit" formAction={sectieOpnieuw.bind(null, id, s.sectie)} variant="ghost" className="w-fit">
                       <RefreshCw aria-hidden size={16} strokeWidth={2} />
                       Deze sectie opnieuw schrijven
-                    </button>
+                    </Button>
                   )}
                 </fieldset>
               ))}
               {bewerkbaar && (
-                <button type="submit" className={`${knopKlassen("secundair")} w-fit`}>Opslaan als nieuwe versie</button>
+                <Button type="submit" variant="secondary" className="w-fit">Opslaan als nieuwe versie</Button>
               )}
             </form>
           </Kaart>
@@ -196,13 +197,13 @@ export default async function Woningtekst({ params, searchParams }: { params: Pr
             <div className="whitespace-pre-wrap rounded-md border border-border bg-surface-sunken p-4 text-body-sm">{laatste.tekst}</div>
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <KopieerKnop tekst={laatste.tekst} />
-              <a href={`/woningen/${id}/intake/tekst/download`} className={knopKlassen("secundair")}>
+              <Button asChild variant="secondary"><a href={`/woningen/${id}/intake/tekst/download`}>
                 <Download aria-hidden size={18} strokeWidth={2} />
                 Downloaden (.txt)
-              </a>
+              </a></Button>
               {status !== "goedgekeurd" && bewerkbaar && (
                 <form action={tekstGoedkeuren.bind(null, id, laatste.id)}>
-                  <button type="submit" className={knopKlassen("secundair")}>Goedkeuren</button>
+                  <Button type="submit" variant="secondary">Goedkeuren</Button>
                 </form>
               )}
             </div>
