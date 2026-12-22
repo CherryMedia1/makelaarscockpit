@@ -13,6 +13,14 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    // shadcn-componenten importeren cn uit het pakket "cn"; die kent onze typografieklassen niet (ADR-022).
+    rules: {
+      "no-restricted-imports": ["error", {
+        paths: [{ name: "cn", message: 'Importeer cn uit "@/lib/utils": die kent de typografieschaal van de huisstijl.' }],
+      }],
+    },
+  },
 ]);
 
 export default eslintConfig;

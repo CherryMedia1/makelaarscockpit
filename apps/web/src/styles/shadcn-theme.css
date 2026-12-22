@@ -1,0 +1,88 @@
+/*
+ * Koppeling van shadcn/ui aan de huisstijl (ADR-022, BRAND.md §10).
+ * Handgeschreven; valt buiten brand:sync. Importeer ná brand/tailwind-theme.css.
+ *
+ * Regels:
+ * - Alleen verwijzingen naar --mc-*-tokens, nooit een kleurwaarde. Voegt `shadcn add`
+ *   hier of in globals.css een oklch- of hexwaarde toe, vervang die door een token.
+ * - Geen .dark-blok: de --mc-color-*-tokens schakelen zelf om met [data-theme="dark"].
+ * - `accent` is hier het hover-vlak van shadcn (primary-subtle), niet baksteen.
+ *   Baksteen: bg-accent-strong, text-accent-text, bg-accent-subtle.
+ * - De radius-schaal (--radius-sm t/m -xl) komt uit de huisstijl en staat hier bewust niet.
+ */
+:root {
+  --background: var(--mc-color-bg);
+  --foreground: var(--mc-color-text);
+  --card: var(--mc-color-surface);
+  --card-foreground: var(--mc-color-text);
+  --popover: var(--mc-color-surface);
+  --popover-foreground: var(--mc-color-text);
+  --primary: var(--mc-color-primary);
+  --primary-foreground: var(--mc-color-on-primary);
+  --secondary: var(--mc-color-primary-subtle);
+  --secondary-foreground: var(--mc-color-primary);
+  --muted: var(--mc-color-surface-sunken);
+  --muted-foreground: var(--mc-color-text-muted);
+  --accent: var(--mc-color-primary-subtle);
+  --accent-foreground: var(--mc-color-primary);
+  --destructive: var(--mc-fout-base);
+  --border: var(--mc-color-border);
+  --input: var(--mc-color-border-strong);
+  --ring: var(--mc-color-focus);
+  --chart-1: var(--mc-chart-1);
+  --chart-2: var(--mc-chart-2);
+  --chart-3: var(--mc-chart-3);
+  --chart-4: var(--mc-chart-4);
+  --chart-5: var(--mc-chart-5);
+  --radius: var(--mc-radius-md);
+  --sidebar: var(--mc-color-surface);
+  --sidebar-foreground: var(--mc-color-text);
+  --sidebar-primary: var(--mc-color-primary);
+  --sidebar-primary-foreground: var(--mc-color-on-primary);
+  --sidebar-accent: var(--mc-color-primary-subtle);
+  --sidebar-accent-foreground: var(--mc-color-primary);
+  --sidebar-border: var(--mc-color-border);
+  --sidebar-ring: var(--mc-color-focus);
+}
+
+@theme inline {
+  --font-heading: var(--mc-font-display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* Randen zonder expliciete kleur krijgen de standaardrand van de huisstijl. */
+@layer base {
+  * {
+    @apply border-border;
+  }
+}
