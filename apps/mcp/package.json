@@ -1,0 +1,24 @@
+{
+  "name": "@makelaarscockpit/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/mcp.mjs --external:pg-native --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\" --log-level=warning",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@azure/identity": "^4",
+    "@azure/keyvault-keys": "^4",
+    "@makelaarscockpit/db": "*",
+    "@makelaarscockpit/domain": "*",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "jose": "^6.2.12"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "esbuild": "^0.25"
+  }
+}

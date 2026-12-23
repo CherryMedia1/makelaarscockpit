@@ -8,6 +8,7 @@ Realworks is het bronsysteem; wij spiegelen en verrijken.
 ## Stack
 TypeScript overal. Next.js (apps/web), jobs voor sync en import (apps/jobs), Azure Functions voor webhooks (apps/functions).
 Het portaal leest via packages/db; een Fastify API (apps/api) volgt later (ADR-008).
+De assistent leest via een read-only MCP-server (apps/mcp, ADR-021, alleen dev).
 PostgreSQL met row-level security. Azure: Container Apps, Functions, Service Bus, Key Vault, Blob.
 Infra in Bicep (infra/bicep). CI/CD via GitHub Actions.
 

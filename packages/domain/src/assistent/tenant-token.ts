@@ -9,7 +9,8 @@ export const TENANT_TOKEN_SPELING_SECONDEN = 30;
 
 export type TenantTokenClaims = { tenant_id: string; user_id: string; exp: number; jti: string };
 
-export type TenantTokenReden = "verkeerd-algoritme" | "claim-ontbreekt" | "extra-claim" | "ongeldige-claim" | "verlopen" | "te-lang-geldig";
+/** "ongeldig" komt van de aanroeper: het token ontbreekt, is onleesbaar of de handtekening klopt niet. */
+export type TenantTokenReden = "ongeldig" | "verkeerd-algoritme" | "claim-ontbreekt" | "extra-claim" | "ongeldige-claim" | "verlopen" | "te-lang-geldig";
 export type TenantTokenOordeel =
   | { geldig: true; tenantId: string; userId: string; jti: string; exp: number }
   | { geldig: false; reden: TenantTokenReden };
