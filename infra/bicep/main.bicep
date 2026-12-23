@@ -52,6 +52,12 @@ param foundryCapaciteit object = {
 @description('De rol van de managed identity op Foundry is handmatig in de portal toegewezen (route B van de handleiding); Bicep slaat hem dan over.')
 param foundryRolHandmatig bool = false
 
+@description('Maak in Foundry het project assistent met de verbinding naar de MCP-server aan (spike #61, ADR-021). Vereist intakeEnabled (de Foundry-resource) en, voor de verbinding, de app-registratie cockpit-mcp-{env} (docs/runbooks/assistent-mcp-dev.md).')
+param assistentEnabled bool = false
+
+@description('Proef-MCP-server voor spike #61 (ADR-021): tijdelijk, alleen in dev. Schaalt naar nul; geen vaste kosten.')
+param mcpProefEnabled bool = false
+
 @description('Tags voor alle resources.')
 param tags object = {
   project: 'makelaarscockpit'
@@ -185,6 +191,11 @@ module foundry 'modules/foundry.bicep' = if (intakeEnabled) {
     identityPrincipalId: identity.outputs.principalId
     capaciteit: foundryCapaciteit
     rolToewijzen: !foundryRolHandmatig
+    assistentEnabled: assistentEnabled && env == 'dev'
+    // Tijdens de proef wijst de verbinding naar de proef-server; daarna naar apps/mcp.
+    mcpUrl: mcpProefEnabled && env == 'dev' ? mcpProef!.outputs.mcpProefUrl : ''
+    // Vaste Application ID URI van de app-registratie cockpit-mcp-{env}; met de tenant erin voldoet hij aan het standaardbeleid van Entra.
+    mcpAudience: 'api://${subscription().tenantId}/cockpit-mcp-${env}'
   }
 }
 
@@ -217,6 +228,17 @@ module toolbox 'modules/toolbox.bicep' = if (toolboxEnabled) {
   }
 }
 
+module mcpProef 'modules/mcp-proef.bicep' = if (mcpProefEnabled && env == 'dev') {
+  name: '${env}-mcp-proef'
+  params: {
+    env: env
+    regionShort: regionShort
+    location: location
+    tags: tags
+    containerAppsEnvironmentId: containerAppsEnv.outputs.containerAppsEnvironmentId
+  }
+}
+
 @description('Vast uitgaand IP-adres; dit adres whitelist je bij Realworks (stap 2.8 en 4.3).')
 output natPublicIp string = network.outputs.natPublicIp
 output keyVaultName string = keyVault.outputs.keyVaultName
@@ -228,4 +250,7 @@ output functionAppHostName string = functions.outputs.functionAppHostName
 output identityClientId string = identity.outputs.clientId
 output devVmSshCommand string = devVmEnabled ? devVm!.outputs.sshCommand : ''
 output foundryEndpoint string = intakeEnabled ? foundry!.outputs.foundryEndpoint : ''
+output assistentProjectEndpoint string = intakeEnabled ? foundry!.outputs.assistentProjectEndpoint : ''
+output assistentProjectPrincipalId string = intakeEnabled ? foundry!.outputs.assistentProjectPrincipalId : ''
+output mcpProefUrl string = mcpProefEnabled && env == 'dev' ? mcpProef!.outputs.mcpProefUrl : ''
 output mailAfzender string = communication.outputs.afzender

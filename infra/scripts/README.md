@@ -1,6 +1,6 @@
 # infra/scripts
 
-Hulpscripts voor de dev-omgeving: `dev-uit.sh` en `dev-aan.sh` (kosten), `realworks-token-opslaan.sh` (token naar Key Vault), `realworks-test.sh` (eerste GET vanaf de laptop), `toolbox.sh` (shell vanaf het vaste IP; `toolbox-rw.sh` draait daarin), `devvm-setup.sh` (ontwikkel-VM, geparkeerd).
+Hulpscripts voor de dev-omgeving: `dev-uit.sh` en `dev-aan.sh` (kosten), `realworks-token-opslaan.sh` (token naar Key Vault), `realworks-test.sh` (eerste GET vanaf de laptop), `toolbox.sh` (shell vanaf het vaste IP; `toolbox-rw.sh` draait daarin), `devvm-setup.sh` (ontwikkel-VM, geparkeerd). Tijdelijk voor spike #61: `mcp-proef.sh` (proef met Foundry en een MCP-tool, vanuit Cloud Shell) en `mcp-proef-server.mjs` (de proef-server die daarbij in een Container App draait); zie `docs/runbooks/assistent-mcp-dev.md`.
 
 ## Inventarisatie van klantdata in dev (issue #39)
 
