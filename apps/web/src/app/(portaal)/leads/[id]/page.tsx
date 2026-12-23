@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft, Save } from "lucide-react";
 import { FASE_SOORT_LABEL, MAX_LEAD_NOTITIE, PLATFORMS, PLATFORM_LABEL, type FaseSoort } from "@makelaarscockpit/domain";
-import { Kaart, Label, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, Label, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Invoer, Keuze, Tekstvak } from "@/components/formulier";
 import { datum } from "@/lib/format";
 import { haalLeadKaart } from "@/lib/leads";
@@ -90,16 +91,16 @@ export default async function LeadKaartPagina({ params, searchParams }: { params
                 <Tekstvak name="notitie" defaultValue={lead?.notitie ?? ""} maxLength={MAX_LEAD_NOTITIE} rows={4} placeholder="Wat is er afgesproken of besproken?" />
               </label>
               <div className="flex flex-wrap items-center gap-3">
-                <button type="submit" className={knopKlassen("primair")}>
+                <Button type="submit">
                   <Save aria-hidden size={18} strokeWidth={1.75} />
                   {lead ? "Opslaan" : "In de pijplijn zetten"}
-                </button>
+                </Button>
               </div>
             </form>
           )}
           {lead && (
             <form action={leadUitPijplijn.bind(null, kaart.bezichtigerId)} className="mt-4 border-t border-border pt-4">
-              <button type="submit" className={knopKlassen("ghost")}>Uit de pijplijn halen</button>
+              <Button type="submit" variant="ghost">Uit de pijplijn halen</Button>
               <p className="mt-1 text-caption text-text-muted">De fase, eigenaar, notitie en historie verdwijnen. De bezichtigingen blijven staan.</p>
             </form>
           )}
@@ -138,7 +139,7 @@ export default async function LeadKaartPagina({ params, searchParams }: { params
                     <Invoer name={p} type="url" defaultValue={lead.links[p] ?? ""} maxLength={300} placeholder={`https://www.${p}.com/…`} />
                   </label>
                 ))}
-                <button type="submit" className={`${knopKlassen("secundair")} w-fit`}>Links opslaan</button>
+                <Button type="submit" variant="secondary" className="w-fit">Links opslaan</Button>
               </form>
             </div>
           )}

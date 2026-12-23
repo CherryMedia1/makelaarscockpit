@@ -1,7 +1,8 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Melding, knopKlassen } from "@/components/basis";
+import { Melding } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Invoer, Veld } from "@/components/formulier";
 import { MAANDEN_KORT } from "@/lib/format";
 import type { DoelenStand } from "./acties";
@@ -26,9 +27,9 @@ export function DoelenFormulier({ actie, begin, jaar }: { actie: (vorige: Doelen
           <Veld id="alle" label="Zelfde bedrag voor alle maanden">
             <Invoer id="alle" inputMode="decimal" value={alle} onChange={(e) => zetAlle(e.target.value)} placeholder="150.000" className="sm:w-48" />
           </Veld>
-          <button type="button" onClick={() => zetMaanden(Array.from({ length: 12 }, () => alle))} className={knopKlassen("secundair")}>
+          <Button type="button" onClick={() => zetMaanden(Array.from({ length: 12 }, () => alle))} variant="secondary">
             Vul alle maanden
-          </button>
+          </Button>
         </div>
         <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {MAANDEN.map((naam, i) => (
@@ -47,9 +48,9 @@ export function DoelenFormulier({ actie, begin, jaar }: { actie: (vorige: Doelen
         </div>
       </section>
       <div>
-        <button type="submit" disabled={bezig} className={knopKlassen("primair")}>
+        <Button type="submit" disabled={bezig}>
           {bezig ? "Bezig met opslaan…" : "Doelstellingen opslaan"}
-        </button>
+        </Button>
       </div>
     </form>
   );

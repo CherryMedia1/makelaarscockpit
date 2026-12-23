@@ -3,7 +3,8 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { ChevronLeft, ChevronRight, Home } from "lucide-react";
 import { WONING_FASE_LABEL, stappenVoorSpoor, voortgang, type Spoor } from "@makelaarscockpit/domain";
-import { Kaart, KpiTegel, Label, LegeStaat, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, KpiTegel, Label, LegeStaat, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Keuze } from "@/components/formulier";
 import { HorizontaalScroller } from "@/components/horizontaal-scroller";
 import { RijenKiezer } from "@/components/rijen-kiezer";
@@ -77,12 +78,12 @@ export default async function Woningen({ searchParams }: { searchParams: Promise
         toelichting={spoor === "kovk" ? "Verkochte woningen: van koopovereenkomst tot en met de overdracht." : "Per woning de stappen tot en met de verkoop. Wat Realworks weet, is automatisch afgevinkt; de rest vul je zelf in."}
       >
         <div className="flex gap-2" role="tablist" aria-label="Spoor">
-          <Link href="/woningen" role="tab" aria-selected={spoor === "verkoop"} className={knopKlassen(spoor === "verkoop" ? "secundair" : "ghost")}>
+          <Button asChild variant={spoor === "verkoop" ? "secondary" : "ghost"}><Link href="/woningen" role="tab" aria-selected={spoor === "verkoop"}>
             In verkoop
-          </Link>
-          <Link href="/woningen?spoor=kovk" role="tab" aria-selected={spoor === "kovk"} className={knopKlassen(spoor === "kovk" ? "secundair" : "ghost")}>
+          </Link></Button>
+          <Button asChild variant={spoor === "kovk" ? "secondary" : "ghost"}><Link href="/woningen?spoor=kovk" role="tab" aria-selected={spoor === "kovk"}>
             Verkocht
-          </Link>
+          </Link></Button>
         </div>
       </PaginaKop>
 
@@ -143,9 +144,9 @@ export default async function Woningen({ searchParams }: { searchParams: Promise
             ))}
           </Keuze>
         </label>
-        <button type="submit" className={knopKlassen("secundair")}>Filter</button>
+        <Button type="submit" variant="secondary">Filter</Button>
         {gefilterd && (
-          <Link href={basis} className={knopKlassen("ghost")}>Wis filter</Link>
+          <Button asChild variant="ghost"><Link href={basis}>Wis filter</Link></Button>
         )}
       </form>
 
@@ -207,12 +208,12 @@ export default async function Woningen({ searchParams }: { searchParams: Promise
           </p>
           <div className="flex gap-2">
             {pagina > 1 ? (
-              <Link href={naarPagina(pagina - 1)} className={knopKlassen("ghost")}><ChevronLeft aria-hidden size={18} />Vorige</Link>
+              <Button asChild variant="ghost"><Link href={naarPagina(pagina - 1)}><ChevronLeft aria-hidden size={18} />Vorige</Link></Button>
             ) : (
               <span aria-disabled className="inline-flex h-10 items-center gap-2 rounded-md px-4 text-[15px] font-semibold text-text-muted"><ChevronLeft aria-hidden size={18} />Vorige</span>
             )}
             {pagina < paginas ? (
-              <Link href={naarPagina(pagina + 1)} className={knopKlassen("ghost")}>Volgende<ChevronRight aria-hidden size={18} /></Link>
+              <Button asChild variant="ghost"><Link href={naarPagina(pagina + 1)}>Volgende<ChevronRight aria-hidden size={18} /></Link></Button>
             ) : (
               <span aria-disabled className="inline-flex h-10 items-center gap-2 rounded-md px-4 text-[15px] font-semibold text-text-muted">Volgende<ChevronRight aria-hidden size={18} /></span>
             )}

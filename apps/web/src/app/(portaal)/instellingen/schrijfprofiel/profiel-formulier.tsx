@@ -3,7 +3,8 @@
 // Het schrijfprofiel als JSON bewerken (ADR-016, stap B6). De controle (schema en samenhang) gebeurt op de server; de
 // fouten komen als lijst terug en de ingevoerde tekst blijft staan.
 import { useActionState } from "react";
-import { Melding, knopKlassen } from "@/components/basis";
+import { Melding } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Selectievakje, Tekstvak } from "@/components/formulier";
 import type { ProfielStand } from "./acties";
 
@@ -27,9 +28,9 @@ export function ProfielFormulier({ actie, begin }: { actie: (vorige: ProfielStan
       />
       <div className="flex flex-wrap items-center gap-4">
         <Selectievakje id="activeren" name="activeren" value="ja" defaultChecked label="Direct actief maken" />
-        <button type="submit" disabled={bezig} className={knopKlassen("primair")}>
+        <Button type="submit" disabled={bezig}>
           {bezig ? "Bezig met opslaan…" : "Opslaan als nieuwe versie"}
-        </button>
+        </Button>
       </div>
     </form>
   );

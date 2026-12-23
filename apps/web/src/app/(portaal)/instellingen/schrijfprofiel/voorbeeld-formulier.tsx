@@ -2,7 +2,8 @@
 
 // Een voorbeeldtekst toevoegen (ADR-016, stap B6): een bestaande, goedgekeurde woningtekst van het kantoor.
 import { useActionState } from "react";
-import { Melding, knopKlassen } from "@/components/basis";
+import { Melding } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Invoer, Keuze, Tekstvak, Veld } from "@/components/formulier";
 import type { VoorbeeldStand } from "./acties";
 
@@ -33,9 +34,9 @@ export function VoorbeeldFormulier({ actie }: { actie: (vorige: VoorbeeldStand, 
       <Veld id="voorbeeld-tekst" label="Woningtekst" fout={f.tekst} hint="Plak de volledige tekst zoals die op Funda staat, met koppen.">
         <Tekstvak id="voorbeeld-tekst" name="tekst" defaultValue={w?.tekst ?? ""} rows={12} fout={f.tekst} />
       </Veld>
-      <button type="submit" disabled={bezig} className={`${knopKlassen("secundair")} w-fit`}>
+      <Button type="submit" disabled={bezig} variant="secondary" className="w-fit">
         {bezig ? "Bezig…" : "Voorbeeld toevoegen"}
-      </button>
+      </Button>
     </form>
   );
 }

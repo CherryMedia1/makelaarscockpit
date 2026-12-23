@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Trash2 } from "lucide-react";
-import { Kaart, Label, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, Label, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { datum } from "@/lib/format";
 import { haalSchrijfprofielBeheer } from "@/lib/schrijfprofiel";
 import { profielActiveren, profielOpslaan, voorbeeldToevoegen, voorbeeldVerwijderen } from "./acties";
@@ -59,7 +60,7 @@ export default async function Schrijfprofiel({ searchParams }: { searchParams: P
                 </div>
                 {v.status !== "actief" && (
                   <form action={profielActiveren.bind(null, v.id)}>
-                    <button type="submit" className={knopKlassen("ghost")}>Actief maken</button>
+                    <Button type="submit" variant="ghost">Actief maken</Button>
                   </form>
                 )}
               </li>

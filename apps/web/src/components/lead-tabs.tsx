@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { knopKlassen } from "./basis";
+import { Button } from "@/components/ui/button";
 
 /** Wisselt tussen de lijst met leads en het pijplijnbord. */
 export function LeadTabs({ actief }: { actief: "overzicht" | "bord" }) {
   return (
     <div className="flex gap-2" role="tablist" aria-label="Weergave">
-      <Link href="/leads" role="tab" aria-selected={actief === "overzicht"} className={knopKlassen(actief === "overzicht" ? "secundair" : "ghost")}>Overzicht</Link>
-      <Link href="/leads/pijplijn" role="tab" aria-selected={actief === "bord"} className={knopKlassen(actief === "bord" ? "secundair" : "ghost")}>Pijplijnbord</Link>
+      <Button asChild variant={actief === "overzicht" ? "secondary" : "ghost"}><Link href="/leads" role="tab" aria-selected={actief === "overzicht"}>Overzicht</Link></Button>
+      <Button asChild variant={actief === "bord" ? "secondary" : "ghost"}><Link href="/leads/pijplijn" role="tab" aria-selected={actief === "bord"}>Pijplijnbord</Link></Button>
     </div>
   );
 }

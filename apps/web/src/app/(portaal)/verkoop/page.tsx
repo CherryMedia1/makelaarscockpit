@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { ClipboardList } from "lucide-react";
-import { Kaart, KpiTegel, Label, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, KpiTegel, Label, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { BalkenLijst, StaafGrafiek } from "@/components/grafieken";
 import { MAANDEN_KORT, aantal, datum, euro, euroKort, maandJaar } from "@/lib/format";
 import { haalVerkoopDashboard, kerncijfers, type VerkoopDashboard } from "@/lib/verkoop-dashboard";
@@ -40,10 +41,10 @@ export default async function VerkoopEnOmzet() {
   return (
     <>
       <PaginaKop titel="Verkoop en omzet" toelichting={`${d.jaar} tot en met ${datum(d.tot)}, vergeleken met dezelfde maanden in ${vorig}.`}>
-        <Link href="/verkoop/verkopen" className={knopKlassen("secundair")}>
+        <Button asChild variant="secondary"><Link href="/verkoop/verkopen">
           <ClipboardList aria-hidden size={18} strokeWidth={2} />
           Verkopen invullen
-        </Link>
+        </Link></Button>
       </PaginaKop>
 
       {d.isVoorbeeld && (

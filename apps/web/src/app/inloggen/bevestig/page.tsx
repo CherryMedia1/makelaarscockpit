@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { knopKlassen } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { inloglinkBevestigen } from "../acties";
 
 export const metadata: Metadata = { title: "Inloggen bevestigen" };
@@ -15,9 +15,9 @@ export default async function Bevestig({ searchParams }: { searchParams: Promise
         <p className="mt-1 text-body text-text-muted">Klik op de knop om in te loggen bij MakelaarsCockpit.</p>
       </div>
       <input type="hidden" name="token" value={token} />
-      <button type="submit" className={knopKlassen("primair", true)}>
+      <Button type="submit" className="w-full">
         Inloggen
-      </button>
+      </Button>
     </form>
   );
 }

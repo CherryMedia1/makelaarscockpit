@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { ArrowLeft, FileText } from "lucide-react";
-import { Kaart, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { leesIntakeBestand, tijdAnker } from "@/lib/intake";
 import { BRON_LABEL } from "@/lib/intake-bestanden";
 
@@ -34,10 +35,10 @@ export default async function Bron({ params }: { params: Promise<{ id: string; b
         {terug}
         <PaginaKop titel={BRON_LABEL[bestand.type]} toelichting={bestand.bestandsnaam ?? undefined} />
         <Kaart>
-          <a href={`/woningen/${id}/intake/bron/${bronId}/bestand`} target="_blank" rel="noopener" className={knopKlassen("secundair")}>
+          <Button asChild variant="secondary"><a href={`/woningen/${id}/intake/bron/${bronId}/bestand`} target="_blank" rel="noopener">
             <FileText aria-hidden size={18} strokeWidth={2} />
             PDF openen
-          </a>
+          </a></Button>
         </Kaart>
       </>
     );

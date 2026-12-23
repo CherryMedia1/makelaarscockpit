@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Copy } from "lucide-react";
-import { knopKlassen } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 
 /** Ververst de pagina elke paar seconden, zolang de tekst op "bezig" staat. */
 export function Verversen({ elkeMs = 5_000 }: { elkeMs?: number }) {
@@ -19,9 +19,8 @@ export function Verversen({ elkeMs = 5_000 }: { elkeMs?: number }) {
 export function KopieerKnop({ tekst }: { tekst: string }) {
   const [gekopieerd, zetGekopieerd] = useState(false);
   return (
-    <button
+    <Button
       type="button"
-      className={knopKlassen("primair")}
       onClick={async () => {
         await navigator.clipboard.writeText(tekst);
         zetGekopieerd(true);
@@ -30,6 +29,6 @@ export function KopieerKnop({ tekst }: { tekst: string }) {
     >
       {gekopieerd ? <Check aria-hidden size={18} strokeWidth={2} /> : <Copy aria-hidden size={18} strokeWidth={2} />}
       {gekopieerd ? "Gekopieerd" : "Kopiëren"}
-    </button>
+    </Button>
   );
 }
