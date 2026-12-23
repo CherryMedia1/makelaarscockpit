@@ -4,7 +4,8 @@ import { connection } from "next/server";
 import { ChevronLeft, ChevronRight, RefreshCw, Users } from "lucide-react";
 import type { LeadStand } from "@makelaarscockpit/db";
 import { filterLeads, leadCijfers, type FaseSoort, type Lead } from "@makelaarscockpit/domain";
-import { Kaart, KpiTegel, Label, LegeStaat, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, KpiTegel, Label, LegeStaat, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Keuze } from "@/components/formulier";
 import { HorizontaalScroller } from "@/components/horizontaal-scroller";
 import { RijenKiezer } from "@/components/rijen-kiezer";
@@ -184,8 +185,8 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
             </Keuze>
           </label>
         )}
-        <button type="submit" className={knopKlassen("secundair")}>Filter toepassen</button>
-        {gefilterd && <Link href={behoud.rijen ? `/leads?rijen=${behoud.rijen}` : "/leads"} className={knopKlassen("ghost")}>Filters wissen</Link>}
+        <Button type="submit" variant="secondary">Filter toepassen</Button>
+        {gefilterd && <Button asChild variant="ghost"><Link href={behoud.rijen ? `/leads?rijen=${behoud.rijen}` : "/leads"}>Filters wissen</Link></Button>}
       </form>
 
       {lijst.length === 0 ? (
@@ -225,12 +226,12 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
           </p>
           <div className="flex gap-2">
             {pagina > 1 ? (
-              <Link href={naarPagina(pagina - 1)} className={knopKlassen("ghost")}><ChevronLeft aria-hidden size={18} />Vorige</Link>
+              <Button asChild variant="ghost"><Link href={naarPagina(pagina - 1)}><ChevronLeft aria-hidden size={18} />Vorige</Link></Button>
             ) : (
               <span aria-disabled className="inline-flex h-10 items-center gap-2 rounded-md px-4 text-[15px] font-semibold text-text-muted"><ChevronLeft aria-hidden size={18} />Vorige</span>
             )}
             {pagina < paginas ? (
-              <Link href={naarPagina(pagina + 1)} className={knopKlassen("ghost")}>Volgende<ChevronRight aria-hidden size={18} /></Link>
+              <Button asChild variant="ghost"><Link href={naarPagina(pagina + 1)}>Volgende<ChevronRight aria-hidden size={18} /></Link></Button>
             ) : (
               <span aria-disabled className="inline-flex h-10 items-center gap-2 rounded-md px-4 text-[15px] font-semibold text-text-muted">Volgende<ChevronRight aria-hidden size={18} /></span>
             )}
@@ -262,10 +263,10 @@ function SyncBalk({ sync }: { sync: LeadSync }) {
         {!aanvraag.mag && aanvraag.reden === "te_snel" && <p className="text-text-muted">Opnieuw synchroniseren kan vanaf {uur(aanvraag.weerOm)}.</p>}
       </div>
       <form action={leadsSynchroniseren}>
-        <button type="submit" disabled={!aanvraag.mag} className={`${knopKlassen("secundair")} disabled:cursor-not-allowed disabled:opacity-50`}>
+        <Button type="submit" disabled={!aanvraag.mag} variant="secondary" className="disabled:cursor-not-allowed disabled:opacity-50">
           <RefreshCw aria-hidden size={18} strokeWidth={1.75} />
           Synchroniseren
-        </button>
+        </Button>
       </form>
     </div>
   );

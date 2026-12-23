@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowDown, ArrowUp, ListOrdered, Plus, Save, Trash2 } from "lucide-react";
 import { FASE_SOORTEN, FASE_SOORT_LABEL, MAX_FASENAAM, STANDAARD_FASES, type FaseSoort } from "@makelaarscockpit/domain";
-import { Kaart, Label, LegeStaat, Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Kaart, Label, LegeStaat, Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Invoer, Keuze } from "@/components/formulier";
 import { haalPijplijnBeheer } from "@/lib/pijplijn";
 import { faseActiefZetten, faseToevoegen, faseVerplaatsen, faseVerwijderen, faseWijzigen, standaardFasesToevoegen } from "./acties";
@@ -65,30 +66,30 @@ export default async function Pijplijn({ searchParams }: { searchParams: Promise
                       <option key={s} value={s}>{FASE_SOORT_LABEL[s]}</option>
                     ))}
                   </Keuze>
-                  <button type="submit" className={`${knopKlassen("ghost")} px-2`}>
+                  <Button type="submit" variant="ghost" className="px-2">
                     <Save aria-hidden size={18} strokeWidth={1.75} />
                     Opslaan
-                  </button>
+                  </Button>
                 </form>
                 <Label soort={f.actief ? SOORT_STIJL[f.soort] : "neutraal"}>{f.actief ? FASE_SOORT_LABEL[f.soort] : "Uitgezet"}</Label>
                 <div className="flex items-center gap-1">
                   <form action={faseVerplaatsen.bind(null, f.id, "omhoog")}>
-                    <button type="submit" disabled={i === 0} aria-label={`${f.naam} omhoog`} title="Omhoog" className={`${knopKlassen("ghost")} px-2 disabled:cursor-not-allowed disabled:opacity-40`}>
+                    <Button type="submit" disabled={i === 0} aria-label={`${f.naam} omhoog`} title="Omhoog" variant="ghost" className="px-2 disabled:cursor-not-allowed disabled:opacity-40">
                       <ArrowUp aria-hidden size={18} strokeWidth={1.75} />
-                    </button>
+                    </Button>
                   </form>
                   <form action={faseVerplaatsen.bind(null, f.id, "omlaag")}>
-                    <button type="submit" disabled={i === fases.length - 1} aria-label={`${f.naam} omlaag`} title="Omlaag" className={`${knopKlassen("ghost")} px-2 disabled:cursor-not-allowed disabled:opacity-40`}>
+                    <Button type="submit" disabled={i === fases.length - 1} aria-label={`${f.naam} omlaag`} title="Omlaag" variant="ghost" className="px-2 disabled:cursor-not-allowed disabled:opacity-40">
                       <ArrowDown aria-hidden size={18} strokeWidth={1.75} />
-                    </button>
+                    </Button>
                   </form>
                   <form action={faseActiefZetten.bind(null, f.id, !f.actief)}>
-                    <button type="submit" className={`${knopKlassen("ghost")} px-2`}>{f.actief ? "Uitzetten" : "Aanzetten"}</button>
+                    <Button type="submit" variant="ghost" className="px-2">{f.actief ? "Uitzetten" : "Aanzetten"}</Button>
                   </form>
                   <form action={faseVerwijderen.bind(null, f.id)}>
-                    <button type="submit" aria-label={`${f.naam} verwijderen`} title="Verwijderen" className={`${knopKlassen("ghost")} px-2`}>
+                    <Button type="submit" aria-label={`${f.naam} verwijderen`} title="Verwijderen" variant="ghost" className="px-2">
                       <Trash2 aria-hidden size={18} strokeWidth={1.75} />
-                    </button>
+                    </Button>
                   </form>
                 </div>
               </li>
@@ -99,7 +100,7 @@ export default async function Pijplijn({ searchParams }: { searchParams: Promise
 
       {fases.length === 0 && (
         <form action={standaardFasesToevoegen}>
-          <button type="submit" className={knopKlassen("primair")}>Standaardfases toevoegen</button>
+          <Button type="submit">Standaardfases toevoegen</Button>
         </form>
       )}
 
@@ -117,10 +118,10 @@ export default async function Pijplijn({ searchParams }: { searchParams: Promise
               ))}
             </Keuze>
           </label>
-          <button type="submit" className={knopKlassen("secundair")}>
+          <Button type="submit" variant="secondary">
             <Plus aria-hidden size={18} strokeWidth={1.75} />
             Toevoegen
-          </button>
+          </Button>
         </form>
       </Kaart>
     </>

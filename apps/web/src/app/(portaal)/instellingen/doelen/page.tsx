@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { magKantoorBeheren } from "@makelaarscockpit/domain";
-import { Melding, PaginaKop, knopKlassen } from "@/components/basis";
+import { Melding, PaginaKop } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { vereisSessie } from "@/lib/inlog/sessie";
 import { haalOmzetdoelen, jaarInNederland } from "@/lib/verkoop-invoer";
 import { doelenOpslaan } from "./acties";
@@ -36,9 +37,9 @@ export default async function Doelen({ searchParams }: { searchParams: Promise<{
       <PaginaKop titel="Doelstellingen" toelichting="Omzetdoel per maand, excl. btw. Het dashboard toont dit als stippellijn naast de omzet.">
         <div className="flex gap-2">
           {[ditJaar - 1, ditJaar, ditJaar + 1].map((j) => (
-            <Link key={j} href={`/instellingen/doelen?jaar=${j}`} className={knopKlassen(j === jaar ? "secundair" : "ghost")} aria-current={j === jaar ? "page" : undefined}>
+            <Button key={j} asChild variant={j === jaar ? "secondary" : "ghost"}><Link href={`/instellingen/doelen?jaar=${j}`} aria-current={j === jaar ? "page" : undefined}>
               {j}
-            </Link>
+            </Link></Button>
           ))}
         </div>
       </PaginaKop>

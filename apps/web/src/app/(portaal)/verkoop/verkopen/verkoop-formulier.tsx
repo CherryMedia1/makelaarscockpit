@@ -6,7 +6,8 @@ import { useActionState, useMemo, useState } from "react";
 import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
 import { berekenVerkoop, leesBedrag, leesPercentage, type RuweVerkoopInvoer, type VerkoopSoort } from "@makelaarscockpit/domain";
-import { Melding, knopKlassen } from "@/components/basis";
+import { Melding } from "@/components/basis";
+import { Button } from "@/components/ui/button";
 import { Foutregel, Invoer, Keuze, Selectievakje, Veld } from "@/components/formulier";
 import { euro } from "@/lib/format";
 import type { FormulierStand } from "./acties";
@@ -195,19 +196,19 @@ export function VerkoopFormulier({ actie, begin, medewerkers, realworksVelden, t
           );
         })}
         {f.verdeling && <Foutregel>{f.verdeling}</Foutregel>}
-        <button type="button" onClick={() => zetVerdeling([...verdeling, { ...leeg }])} className={`${knopKlassen("ghost")} w-fit`}>
+        <Button type="button" onClick={() => zetVerdeling([...verdeling, { ...leeg }])} variant="ghost" className="w-fit">
           <Plus aria-hidden size={18} strokeWidth={2} />
           Makelaar toevoegen
-        </button>
+        </Button>
       </section>
 
       <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" disabled={bezig} className={knopKlassen("primair")}>
+        <Button type="submit" disabled={bezig}>
           {bezig ? "Bezig met opslaan…" : knoptekst}
-        </button>
-        <Link href={terugNaar} className={knopKlassen("ghost")}>
+        </Button>
+        <Button asChild variant="ghost"><Link href={terugNaar}>
           Annuleren
-        </Link>
+        </Link></Button>
       </div>
     </form>
   );
