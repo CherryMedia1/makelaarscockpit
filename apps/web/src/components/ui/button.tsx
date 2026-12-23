@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 /**
  * Knop volgens BRAND.md §6: 40px hoog (compact 32, groot 48), radius md, Figtree 600 15px.
  * De focusring komt uit globals.css (:focus-visible); zet hier nooit outline-none.
+ * De knop legt geen icoongrootte op: geef een icoon zelf een maat mee, standaard size={18}.
  * - accent: spaarzaam, hoogstens één per scherm.
  * - destructive: altijd met een bevestiging.
  * - outline is gelijk aan secondary, omdat andere shadcn-componenten die naam gebruiken.
@@ -15,7 +16,7 @@ const secundair =
   "border-primary bg-surface text-primary hover:bg-primary-subtle aria-expanded:bg-primary-subtle"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-md border-[1.5px] border-transparent text-[15px] leading-5 font-semibold whitespace-nowrap transition-colors duration-150 select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center rounded-md border-[1.5px] border-transparent text-[15px] leading-5 font-semibold whitespace-nowrap transition-colors duration-150 select-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -32,10 +33,10 @@ const buttonVariants = cva(
       size: {
         default: "h-10 gap-2 px-4",
         sm: "h-8 gap-1.5 px-3",
-        lg: "h-12 gap-2 px-6 [&_svg:not([class*='size-'])]:size-5",
+        lg: "h-12 gap-2 px-6",
         icon: "size-10",
         "icon-sm": "size-8",
-        "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-5",
+        "icon-lg": "size-12",
       },
     },
     defaultVariants: {
