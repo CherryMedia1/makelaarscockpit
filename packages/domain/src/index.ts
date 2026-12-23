@@ -17,3 +17,8 @@ export * from "./bezichtigers/pijplijn";
 export * from "./bezichtigers/lead";
 export * from "./bezichtigers/bord";
 export * from "./bezichtigers/contact";
+export * from "./verkoop/kpi";
+export * from "./assistent/entra-claims";
+export * from "./assistent/tenant-token";
+export * from "./assistent/tool-invoer";
+export * from "./assistent/toegang";
